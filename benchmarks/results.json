@@ -3,23 +3,23 @@
   "codename": "Helios",
   "platform": "Linux-6.8.0-1055-gke-x86_64-with-glibc2.41",
   "python": "3.13.15",
-  "generated": "2026-12-03T14:55:01Z",
+  "generated": "2026-12-03T15:03:09Z",
   "intent": {
     "uncached": {
       "n": 1000,
-      "p50": 0.128,
-      "p95": 0.26,
-      "p99": 0.303,
-      "mean": 0.139,
+      "p50": 0.104,
+      "p95": 0.202,
+      "p99": 0.232,
+      "mean": 0.119,
       "unit": "ms"
     },
     "stats": {
       "parses": 1000,
       "cache_hits": 0,
       "cache_hit_rate": 0.0,
-      "p50_ms": 0.125,
-      "p95_ms": 0.257,
-      "p99_ms": 0.3,
+      "p50_ms": 0.103,
+      "p95_ms": 0.2,
+      "p99_ms": 0.231,
       "budget_ms": 100.0,
       "within_budget": true
     }
@@ -28,8 +28,8 @@
     "round_trip": {
       "n": 500,
       "p50": 0.035,
-      "p95": 0.059,
-      "p99": 0.071,
+      "p95": 0.06,
+      "p99": 0.073,
       "mean": 0.04,
       "unit": "ms"
     },
@@ -41,8 +41,8 @@
         "sent": 520,
         "verified": 500,
         "rejected": 20,
-        "p50_us": 33.7,
-        "p99_us": 68.1
+        "p50_us": 34.1,
+        "p99_us": 70.4
       },
       "response": {
         "channel": "kernel->ai",
@@ -150,8 +150,8 @@
     "canonical_syscalls": 12,
     "feature_parity_pct": 100.0,
     "platform_specific_lines": 200,
-    "core_lines": 8520,
-    "platform_specific_share_pct": 2.35
+    "core_lines": 8529,
+    "platform_specific_share_pct": 2.34
   },
   "security": {
     "formal_model": {
@@ -162,14 +162,14 @@
     "patch_gate": {
       "ok": true,
       "issues": 0,
-      "verify_ms": 0.877
+      "verify_ms": 0.879
     },
     "handshake": {
       "n": 200,
-      "p50": 10.298,
-      "p95": 11.247,
-      "p99": 12.712,
-      "mean": 10.451,
+      "p50": 10.331,
+      "p95": 12.501,
+      "p99": 14.195,
+      "mean": 10.626,
       "unit": "ms"
     }
   },
@@ -177,13 +177,13 @@
     "time_to_first_agent_s": 0.014,
     "end_to_end": {
       "n": 27,
-      "p50": 5.276,
-      "p95": 16.302,
-      "p99": 17.269,
-      "mean": 6.075,
+      "p50": 5.297,
+      "p95": 16.308,
+      "p99": 17.614,
+      "mean": 6.106,
       "unit": "ms"
     },
-    "throughput_asks_per_s": 164.61,
+    "throughput_asks_per_s": 163.77,
     "autonomy": {
       "tasks": 27,
       "completed_without_intervention": 27,
@@ -193,13 +193,13 @@
     },
     "memory_search": {
       "n": 100,
-      "p50": 4.504,
-      "p95": 5.203,
-      "p99": 6.866,
-      "mean": 4.663,
+      "p50": 4.468,
+      "p95": 4.813,
+      "p99": 4.892,
+      "mean": 4.504,
       "unit": "ms"
     },
-    "self_heal_cycle_ms": 0.023,
+    "self_heal_cycle_ms": 0.022,
     "health": true,
     "status": {
       "agents": 9,
@@ -221,9 +221,9 @@
         "parses": 28,
         "cache_hits": 18,
         "cache_hit_rate": 0.643,
-        "p50_ms": 0.101,
-        "p95_ms": 0.189,
-        "p99_ms": 0.189,
+        "p50_ms": 0.103,
+        "p95_ms": 0.151,
+        "p99_ms": 0.151,
         "budget_ms": 100.0,
         "within_budget": true
       }
