@@ -38,6 +38,24 @@ class IntentTests(unittest.TestCase):
         self.assertEqual(self.parser.parse("estado del sistema").intent, "system_status")
         self.assertIn(self.parser.parse("总结 report.md").language, {"zh", "en"})
 
+    def test_imperative_forms_identify_language(self):
+        cases = {
+            "calcula 12*12": ("calculate", "es"),
+            "berechne 12*12": ("calculate", "de"),
+            "instala research-pack": ("install_plugin", "es"),
+        }
+        for text, (intent, language) in cases.items():
+            with self.subTest(text=text):
+                parsed = self.parser.parse(text)
+                self.assertEqual(parsed.intent, intent)
+                self.assertEqual(parsed.language, language)
+
+    def test_install_without_the_word_plugin_fills_the_slot(self):
+        parsed = self.parser.parse("install data-analyst")
+        self.assertEqual(parsed.intent, "install_plugin")
+        self.assertEqual(parsed.entities.get("plugin"), "data-analyst")
+        self.assertEqual(parsed.missing, [])
+
     def test_unknown_text_is_not_overconfident(self):
         parsed = self.parser.parse("the weather on mars is probably cold")
         self.assertLess(parsed.confidence, 0.8)

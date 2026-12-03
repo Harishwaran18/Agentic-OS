@@ -61,6 +61,21 @@ class RuntimeTests(unittest.TestCase):
             self.assertTrue(result.ok)
             self.assertEqual(len(rt.marketplace.installed()), 1)
 
+    def test_language_is_detected_by_default(self):
+        with runtime() as rt:
+            result = rt.ask("calcula 12*12")
+            self.assertEqual(result.intent, "calculate")
+            self.assertEqual(result.language, "es")
+            self.assertTrue(result.ok)
+
+    def test_install_name_only_still_gates_and_installs(self):
+        with runtime(autonomy="supervised") as rt:
+            first = rt.ask("install data-analyst")
+            self.assertEqual(first.kind, "approval")
+            second = rt.ask("install data-analyst", approve=True)
+            self.assertTrue(second.ok)
+            self.assertIn("data_analyst", [a.name for a in rt.registry.all()])
+
     def test_autonomous_mode_does_not_prompt(self):
         with runtime(autonomy="autonomous") as rt:
             result = rt.ask("install plugin research-pack")

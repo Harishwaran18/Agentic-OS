@@ -94,7 +94,7 @@ _OPTIONS: dict[str, list[str]] = {
     "path": ["~/Documents", "./", "~/Downloads"],
     "app": ["browser", "editor", "terminal", "calculator"],
     "when": ["in 1 hour", "tomorrow at 09:00", "every day at 08:00"],
-    "plugin": ["pdf-tools", "web-research", "data-analysis"],
+    "plugin": ["research-pack", "data-analyst", "system-ops", "memory-curator"],
 }
 
 

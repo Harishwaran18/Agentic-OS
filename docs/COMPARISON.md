@@ -68,18 +68,18 @@ this repository.
 | Marketplace revenue share | **70/30, implemented accounting** | App store announced | Vendor stores |
 | Formal policy verification | **Reference model, 93 states** | Not published | Not applicable |
 | Deterministic execution profile | **Yes** (precision + plan + seed) | Not published | Real-time OS features exist, not agent-aware |
-| Natural-language control plane latency | **p95 0.20 ms** | Network + stream bound (≥ one RTT) | Assistant dependent |
-| End-to-end request latency | **p50 5.4 ms / p95 17.1 ms** | Not published; streamed UI adds RTT + encode/decode | Not comparable |
+| Natural-language control plane latency | **p95 0.23 ms** | Network + stream bound (≥ one RTT) | Assistant dependent |
+| End-to-end request latency | **p50 5.5 ms / p95 16.8 ms** | Not published; streamed UI adds RTT + encode/decode | Not comparable |
 | Autonomy on internal suite | **100% of 27 tasks** | Claims autonomous workers; task suite not published | N/A |
 | Energy model | **Per-workload placement; 13× CPU-only measured** | Datacenter energy, not device energy | OS power management, not agent-aware |
-| Platform-specific code share | **2.37%** | Single Linux image (no cross-platform claim) | N/A |
+| Platform-specific code share | **2.34%** | Single Linux image (no cross-platform claim) | N/A |
 
 ### Reading the latency comparison correctly
 
 WarmWind’s interaction model requires a round trip between the user’s browser and a cloud VM,
 plus video encode/decode. Its floor is therefore **at least one network RTT**, typically tens of
 milliseconds on a good connection and much worse on mobile networks. AETHER’s control plane is
-local: **0.20 ms p95** to interpret a command, **5.4 ms p50** end-to-end including policy,
+local: **0.23 ms p95** to interpret a command, **5.5 ms p50** end-to-end including policy,
 sandbox execution, memory write and explanation. That is an architectural difference, not a
 tuning difference — but it is not a like-for-like task benchmark, and we do not present it as
 one.
@@ -101,8 +101,8 @@ From [`../benchmarks/results.md`](../benchmarks/results.md) (reference host, Pyt
 | Metric | Value | Target | Status |
 |---|---:|---:|---|
 | NLU p50 / p95 / p99 | 0.10 / 0.20 / 0.25 ms | < 100 ms | ✅ 500× margin |
-| End-to-end p50 / p95 | 5.4 / 17.1 ms | < 500 / 1500 ms | ✅ |
-| Throughput, single process | 161 asks/s | > 20 | ✅ |
+| End-to-end p50 / p95 | 5.5 / 16.8 ms | < 500 / 1500 ms | ✅ |
+| Throughput, single process | 160 asks/s | > 20 | ✅ |
 | Autonomy, no intervention | 100% (27/27) | > 95% | ✅ |
 | Time to first agent | 0.014 s | < 5 s | ✅ |
 | Kernel channel p99 | 0.071 ms | < 5 ms | ✅ |
@@ -115,7 +115,7 @@ From [`../benchmarks/results.md`](../benchmarks/results.md) (reference host, Pyt
 | Scheduler vs FIFO | +11.0% avg wait, −14.4% misses | > +10% | ✅ |
 | Energy efficiency | 1111 GFLOP/J, 13× CPU-only | > 5× | ✅ |
 | Cross-platform feature parity | 100% (4 adapters) | 100% | ✅ |
-| Platform-specific code | 2.37% | < 15% | ✅ |
+| Platform-specific code | 2.34% | < 15% | ✅ |
 
 ### Metric definitions
 
@@ -211,7 +211,7 @@ as such.
 It does not include `pip install`, which is a one-time cost.
 
 We have not run a developer-satisfaction survey, so we do not publish an “API satisfaction
-score”. The repository ships an OpenAPI document, a typed client, and 76 tests as the objective
+score”. The repository ships an OpenAPI document, a typed client, and 80 tests as the objective
 part of that story.
 
 ---
@@ -235,7 +235,7 @@ part of that story.
 
 ```bash
 python benchmarks/run.py            # writes benchmarks/results.{json,md}
-python -m unittest discover -s tests -t .   # 76 tests
+python -m unittest discover -s tests -t .   # 80 tests
 ```
 
 To compare against another system, port the same nine tasks and the same latency definitions to

@@ -136,9 +136,9 @@ machine; treat drivers as trusted computing base with separate review.
 
 | KPI | 0.9 (now) | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Tests | 76 | 200 | 300 | 380 | 450 | 520 | 600 | 680 | 750 |
+| Tests | 80 | 200 | 300 | 380 | 450 | 520 | 600 | 680 | 750 |
 | NLU p95 (ms) | 0.20 | 0.20 | 0.20 | 0.20 | 50 (model) | 50 | 50 | 50 | 50 |
-| E2E p50 (ms) | 5.4 | 4 | 4 | 4 | 60 | 60 | 60 | 60 | 50 |
+| E2E p50 (ms) | 5.5 | 4 | 4 | 4 | 60 | 60 | 60 | 60 | 50 |
 | Autonomy suite | 100% | 100% | 100% | 100% | 95% | 95% | 97% | 98% | 98% |
 | Platforms with real bridge | 0 | 0 | 2 | 4 | 4 | 4 | 4 | 4 | 4 |
 | Marketplace agents | 5 | 5 | 8 | 10 | 12 | 15 | 20 | 25 | 30 |

@@ -10,7 +10,7 @@ Android** from one codebase.
 [![CI](https://github.com/Harishwaran18/Agentic-OS/actions/workflows/ci.yml/badge.svg)](https://github.com/Harishwaran18/Agentic-OS/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-76%20passing-brightgreen.svg)](tests)
+[![Tests](https://img.shields.io/badge/tests-80%20passing-brightgreen.svg)](tests)
 
 ---
 
@@ -153,9 +153,9 @@ is from the reference run in [`benchmarks/results.md`](benchmarks/results.md).
 
 | Metric | Measured | Target |
 |---|---:|---:|
-| Natural-language intent p95 | **0.20 ms** | < 100 ms |
-| End-to-end request p50 / p95 | **5.4 / 17.1 ms** | < 500 / 1500 ms |
-| Single-process throughput | **161 asks/s** | > 20 asks/s |
+| Natural-language intent p95 | **0.23 ms** | < 100 ms |
+| End-to-end request p50 / p95 | **5.5 / 16.8 ms** | < 500 / 1500 ms |
+| Single-process throughput | **160 asks/s** | > 20 asks/s |
 | Task completion without intervention | **100%** (27/27) | > 95% |
 | Time to first agent | **0.014 s** | < 5 s |
 | Kernel channel round-trip p99 | **0.071 ms** | < 5 ms |
@@ -163,7 +163,7 @@ is from the reference run in [`benchmarks/results.md`](benchmarks/results.md).
 | RL scheduler vs FIFO | **+11.0% avg wait, −14.4% deadline misses** | > +10% |
 | Energy efficiency (best placement) | **1111 GFLOP/J, 13× CPU-only** | > 5× |
 | Cross-platform feature parity | **100%** (4 adapters) | 100% |
-| Platform-specific code share | **2.37%** | < 15% |
+| Platform-specific code share | **2.34%** | < 15% |
 | Patch verification gate | **0.90 ms** | < 100 ms |
 
 See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for definitions, methodology and caveats.
@@ -177,7 +177,7 @@ line between code that runs today and kernel work that must be done per platform
 
 | Area | Status |
 |---|---|
-| Runtime, NLU, agents, planner, executor, memory, security, HAL, SDK, updates, API, CLI, web console | **Implemented and tested** (76 tests) |
+| Runtime, NLU, agents, planner, executor, memory, security, HAL, SDK, updates, API, CLI, web console | **Implemented and tested** (80 tests) |
 | Linux / Android / Windows / macOS adapters and syscall translation | **Implemented (userspace)** |
 | Kernel bridges (io_uring, WDF, Binder, EndpointSecurity) | **Specified + stubs** in [`platform/`](platform/) |
 | Formal verification of the policy model | **Implemented** (exhaustive state-space check of the reference model) |
@@ -207,7 +207,7 @@ No claim in this repository depends on a private service, a GPU, or network acce
 
 ```
 aether/            runtime package (core, nlu, agents, memory, security, hal, sdk, update, api, web)
-tests/             76 unit/integration tests (stdlib unittest, no network)
+tests/             80 unit/integration tests (stdlib unittest, no network)
 benchmarks/        reproducible benchmark suite + committed results
 docs/              architecture, comparison, roadmap, security, SDK, ADRs
 platform/          per-OS integration specs and reference stubs

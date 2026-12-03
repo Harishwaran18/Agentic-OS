@@ -56,6 +56,15 @@ _SCRIPT_HINTS = {
     "ar": re.compile(r"[\u0600-\u06ff]"),
 }
 
+# Imperative forms are often the only token in a short command, so stopword
+# overlap alone cannot identify the locale.  Only unambiguous markers go here.
+_VERB_HINTS = {
+    "es": {"calcula", "abre", "lee", "escribe", "busca", "analiza", "instala", "recuerda", "explica", "ayuda", "estado"},
+    "fr": {"ouvre", "écris", "cherche", "résume", "aide", "état", "installe"},
+    "de": {"berechne", "öffne", "lies", "schreibe", "suche", "analysiere", "installiere", "erinnere", "erkläre", "hilfe", "zustand"},
+    "pt": {"abra", "leia", "escreva", "busque", "resuma", "instale", "lembre", "ajuda"},
+}
+
 _STOPWORDS = {
     "en": {"the", "please", "and", "with", "for", "you", "can", "could", "would", "my", "is"},
     "es": {"el", "la", "por", "favor", "y", "con", "para", "puedes", "mi", "es"},
@@ -73,6 +82,9 @@ def detect_language(text: str) -> str:
                 return "ja"
             return code
     tokens = set(re.findall(r"[a-zà-ÿ']+", text.lower()))
+    for code, markers in _VERB_HINTS.items():
+        if tokens & markers:
+            return code
     best, best_score = "en", 0.0
     for code, stops in _STOPWORDS.items():
         score = len(tokens & stops) / len(stops)

@@ -56,8 +56,8 @@ From [`../benchmarks/results.md`](../benchmarks/results.md) on a Linux x86_64 ho
 | Metric | Value |
 |---|---:|
 | Intent p50 / p95 / p99 | 0.10 / 0.20 / 0.25 ms |
-| End-to-end p50 / p95 | 5.4 / 17.1 ms |
-| Throughput | 161 asks/s |
+| End-to-end p50 / p95 | 5.5 / 16.8 ms |
+| Throughput | 160 asks/s |
 | Autonomy | 100% (27/27) |
 | Time to first agent | 0.014 s |
 | Memory search p95 | 5.3 ms |
@@ -70,7 +70,7 @@ From [`../benchmarks/results.md`](../benchmarks/results.md) on a Linux x86_64 ho
 | Scheduler | +11.0% wait, −14.4% misses |
 | Energy | 1111 GFLOP/J, 13× CPU-only |
 | Feature parity | 100% |
-| Platform-specific share | 2.37% |
+| Platform-specific share | 2.34% |
 
 ---
 

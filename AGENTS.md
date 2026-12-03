@@ -6,7 +6,7 @@ AETHER is a dependency-free Python reference implementation of an agentic OS cor
 ## Commands
 
 ```bash
-python -m unittest discover -s tests -t . -v   # 76 tests, ~3 s
+python -m unittest discover -s tests -t . -v   # 80 tests, ~3 s
 python benchmarks/run.py --quick               # ~2 s
 python benchmarks/run.py                       # full, ~10 s, rewrites results.{json,md}
 python -m aether ask "calculate 6*7"

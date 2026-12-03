@@ -20,7 +20,7 @@ class Settings:
     data_dir: Path | None = None
     sandbox_root: Path | None = None
     autonomy: str = "supervised"
-    language: str = "en"
+    language: str = "auto"
     max_steps: int = 24
     max_retries: int = 2
     step_timeout_s: float = 20.0

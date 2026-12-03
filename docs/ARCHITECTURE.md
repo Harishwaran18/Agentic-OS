@@ -64,7 +64,7 @@ logic and no policy decisions.
 3. **Reversible state changes.** Patches, releases and healing actions each have an explicit
    rollback path (`aether/update/manager.py`, `aether/runtime/selfheal.py`).
 4. **Thin platform code.** OS-specific modules are limited to syscall tables, sandbox
-   descriptors and transport descriptors. Measured share: **2.37%** of runtime lines.
+   descriptors and transport descriptors. Measured share: **2.34%** of runtime lines.
 5. **Determinism on request.** A workload that asks for deterministic execution gets a
    bit-reproducible precision and a refusal for non-reproducible accelerators
    (`aether/hal/precision.py`).
@@ -289,7 +289,7 @@ Modules: `aether/platform_adapters/`, `aether/core/kernel_bus.py`; specs in `pla
 | Frame format and authentication | `core/kernel_bus.py` | **No** |
 
 The adapters are data-heavy and code-light. Measured: **200 lines of platform-specific adapter
-code out of 8,400 runtime lines = 2.37%**, well under the 15% target.
+code out of 8,547 runtime lines = 2.34%**, well under the 15% target.
 
 ### 4.2 Canonical syscall surface
 
@@ -493,7 +493,7 @@ normalise → language detect → keyword/pattern score → entity extract → s
 | Entity extraction (paths, URLs, durations, quoted text, e-mail) | 10 ms | 0.06 ms |
 | Slot completion + clarification | 5 ms | 0.02 ms |
 | Cache hit path | 1 ms | 0.01 ms |
-| **Total** | **100 ms** | **0.20 ms** |
+| **Total** | **100 ms** | **0.23 ms** |
 
 The interpreter caches parses by normalised text, records p50/p95/p99, and reports
 `within_budget`. It is deterministic and needs no model download, which is why the runtime works

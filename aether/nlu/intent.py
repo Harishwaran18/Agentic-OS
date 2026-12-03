@@ -15,18 +15,18 @@ from typing import Any
 # Multilingual keyword sets.  A locale only needs its verbs here; entity
 # extraction is shared and script-independent.
 INTENT_KEYWORDS: dict[str, tuple[str, ...]] = {
-    "open_app": ("open", "launch", "start", "abre", "ouvrir", "öffne", "खोलें", "திற", "打开", "افتح", "起動"),
-    "read_file": ("read", "cat", "show file", "display file", "leer", "lire", "lesen", "पढ़", "படி", "读取", "اقرأ"),
-    "write_file": ("write", "save", "create file", "append", "escribir", "écrire", "schreiben", "लिख", "எழுது", "写入", "اكتب"),
+    "open_app": ("open", "launch", "start", "abre", "abrir", "ouvre", "ouvrir", "öffne", "खोलें", "திற", "打开", "افتح", "起動"),
+    "read_file": ("read", "cat", "show file", "display file", "lee", "leer", "lis", "lire", "lies", "lesen", "पढ़", "படி", "读取", "اقرأ"),
+    "write_file": ("write", "save", "create file", "append", "escribe", "escribir", "écris", "écrire", "schreibe", "schreiben", "लिख", "எழுது", "写入", "اكتب"),
     "list_dir": ("list", "ls", "dir", "files in", "folder", "directory", "lista", "lister", "auflisten", "सूची", "பட்டியல்", "列出", "اعرض"),
-    "search_web": ("search", "google", "look up", "find online", "buscar", "rechercher", "suchen", "खोज", "தேடு", "搜索", "ابحث"),
-    "summarise": ("summarise", "summarize", "summary", "tl;dr", "resumir", "résumer", "zusammenfassen", "सारांश", "சுருக்க", "总结", "لخص"),
+    "search_web": ("search", "google", "look up", "find online", "busca", "buscar", "cherche", "rechercher", "suche", "suchen", "खोज", "தேடு", "搜索", "ابحث"),
+    "summarise": ("summarise", "summarize", "summary", "tl;dr", "resume", "resumir", "résume", "résumer", "zusammenfassen", "सारांश", "சுருக்க", "总结", "لخص"),
     "analyse": ("analyse", "analyze", "compare", "explain why", "analizar", "analyser", "analysieren", "विश्लेषण", "பகுப்பாய்", "分析", "حلل"),
-    "calculate": ("calculate", "compute", "what is", "how much is", "calcular", "calculer", "berechne", "गणना", "கணக்கிடு", "计算", "احسب"),
+    "calculate": ("calculate", "compute", "what is", "how much is", "calcula", "calcular", "calcule", "calculer", "berechne", "गणना", "கணக்கிடு", "计算", "احسب"),
     "run_agent": ("run agent", "delegate", "orchestrate", "use the", "agent", "ejecutar", "exécuter", "ausführen", "चलाओ", "இயக்கு", "运行", "شغل"),
-    "schedule": ("schedule", "every day", "remind", "at 9", "cron", "programar", "planifier", "planen", "अनुसूची", "திட்டமிடு", "安排", "جدول"),
+    "schedule": ("schedule", "every day", "remind", "at 9", "cron", "programa", "programar", "planifie", "planifier", "plane", "planen", "अनुसूची", "திட்டமிடு", "安排", "جدول"),
     "system_status": ("status", "health", "cpu", "memory usage", "diagnose", "estado", "état", "zustand", "स्थिति", "நிலை", "状态", "الحالة"),
-    "install_plugin": ("install", "plugin", "extension", "add-on", "instalar", "installer", "installieren", "स्थापित", "நிறுவு", "安装", "ثبت"),
+    "install_plugin": ("install", "plugin", "extension", "add-on", "instala", "instalar", "installe", "installer", "installiere", "installieren", "स्थापित", "நிறுவு", "安装", "ثبت"),
     "remember": ("remember that", "note that", "keep in mind", "recuerda que", "souviens-toi", "merke dir", "याद रख", "நினைவில்", "记住", "تذكر أن"),
     "recall": ("recall", "what do you remember", "what do you know", "what did we", "remind me what", "earlier", "recuerda qué", "rappelle", "erinnere", "याद है", "நினைவு", "回忆", "تذكر ما"),
     "explain": ("explain", "why did you", "how did you", "reasoning", "explica", "explique", "erkläre", "समझाओ", "விளக்கு", "解释", "اشرح"),
@@ -62,6 +62,8 @@ _DURATION_RE = re.compile(
 _APP_RE = re.compile(r"\b(?:app|application|program|browser|editor|terminal|calculator|photos)\b", re.IGNORECASE)
 _EXPR_RE = re.compile(r"[-+]?\d[\d\s+\-*/().%]*\d|\d")
 _PLUGIN_RE = re.compile(r"\b(?:plugin|extension|add-on|package)\s+([a-z0-9][\w.-]{1,40})", re.IGNORECASE)
+_INSTALL_RE = re.compile(r"\b(?:install|instala|installe|installiere)\s+(?:the\s+)?([a-z0-9][\w.-]{1,40})", re.IGNORECASE)
+_PLUGIN_STOPWORDS = {"it", "this", "that", "the", "a", "an", "plugin", "extension", "package", "please"}
 _URGENCY_RE = re.compile(r"\b(urgent|asap|immediately|now|critical)\b", re.IGNORECASE)
 _NEGATION_RE = re.compile(r"\b(don't|do not|never|avoid|without|not)\b", re.IGNORECASE)
 
@@ -200,6 +202,10 @@ class IntentParser:
                 entities["expression"] = candidate
         if match := _PLUGIN_RE.search(text):
             entities["plugin"] = match.group(1)
+        elif match := _INSTALL_RE.search(text):
+            candidate = match.group(1).lower()
+            if candidate not in _PLUGIN_STOPWORDS:
+                entities["plugin"] = candidate
         return entities
 
     def _fallback(self, text: str, entities: dict[str, Any]) -> tuple[str, float]:

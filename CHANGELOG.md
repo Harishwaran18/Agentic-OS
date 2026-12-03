@@ -52,6 +52,19 @@ First public reference release. Everything below is implemented, tested and benc
 - Marketplace listings signature-verified.
 - Critical patches cannot be applied without explicit approval.
 
+### Fixed
+
+- Windows: policy resource paths are normalised before glob matching, and zero time budgets are
+  enforced instead of silently ignored.
+- Windows: all text file IO pins UTF-8, and the CLI and benchmark runner reconfigure console
+  output, so arrows and box drawing characters no longer raise `UnicodeEncodeError`.
+- Language detection is on by default (`language = "auto"`); the previous `"en"` default pinned
+  every request to English.
+- `install <listing>` fills the plugin slot without requiring the word "plugin", so the approval
+  gate and install run directly.
+- CI runs without a run-level concurrency group and with a 30 minute job timeout, so one
+  unschedulable matrix leg cannot block later runs.
+
 ### Known limitations
 
 - Kernel bridges are specifications and stubs; no signed driver ships in 0.9.
