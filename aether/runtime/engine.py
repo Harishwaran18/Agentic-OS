@@ -188,9 +188,10 @@ class AetherRuntime:
         if approve is None:
             approve = self.settings.autonomy == "autonomous" or bool(self.settings.extra.get("auto_approve"))
         ctx = self._context(session, approve=approve)
-        self.memory.record(session.id, "user", "request", text, salience=0.7)
 
         interp, question = self._interpret(session, text)
+        if interp.intent not in {"recall", "explain"}:
+            self.memory.record(session.id, "user", "request", text, salience=0.7)
         if question is not None:
             return AskResult(
                 ok=True,

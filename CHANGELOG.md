@@ -43,6 +43,8 @@ First public reference release. Everything below is implemented, tested and benc
   parity, security and self-healing; committed results.
 - **Docs** — architecture, comparison, 24-month roadmap, security policy, SDK guide, benchmark
   methodology, four ADRs, per-platform integration specs.
+- **VM harness** — `vm/run_demo.py` boots Alpine Linux in QEMU, mounts the repository over 9p,
+  runs the demo and calls the guest HTTP API from the host.
 
 ### Security
 
@@ -62,6 +64,8 @@ First public reference release. Everything below is implemented, tested and benc
   every request to English.
 - `install <listing>` fills the plugin slot without requiring the word "plugin", so the approval
   gate and install run directly.
+- A recall request is no longer stored as an episode before it is answered, so memory recall
+  stops returning the query itself as the top hit.
 - CI runs without a run-level concurrency group and with a 30 minute job timeout, so one
   unschedulable matrix leg cannot block later runs.
 

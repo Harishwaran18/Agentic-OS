@@ -6,7 +6,7 @@ AETHER is a dependency-free Python reference implementation of an agentic OS cor
 ## Commands
 
 ```bash
-python -m unittest discover -s tests -t . -v   # 80 tests, ~3 s
+python -m unittest discover -s tests -t . -v   # 81 tests, ~3 s
 python benchmarks/run.py --quick               # ~2 s
 python benchmarks/run.py                       # full, ~10 s, rewrites results.{json,md}
 python -m aether ask "calculate 6*7"
@@ -38,6 +38,14 @@ aether/web             single-file console
 3. Platform adapters carry data, not logic; the core must not branch on OS.
 4. High-risk actions require approval under `supervised` autonomy.
 5. Generated patches are never executed; they are audited, staged and gated.
+
+## VM demo
+
+`vm/run_demo.py` boots Alpine 3.22 in QEMU, mounts the repo read-only over 9p,
+installs `python3` from `https://dl-cdn.alpinelinux.org/alpine/v3.22/main`
+(the ISO's own repo at `/media/cdrom/apks` has no python3), runs
+`python3 -m aether demo`, starts `aether serve`, then calls the guest API on
+host port 8766. Without `/dev/kvm` it uses `-accel tcg,thread=multi`.
 
 ## Gotchas
 

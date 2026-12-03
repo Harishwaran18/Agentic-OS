@@ -51,19 +51,21 @@ Outputs:
 
 ## Reference results
 
-From [`../benchmarks/results.md`](../benchmarks/results.md) on a Linux x86_64 host, Python 3.13:
+From [`../benchmarks/results.md`](../benchmarks/results.md) on a Linux x86_64 host, Python 3.13.
+This is one representative run; expect roughly ±15% variance in latency and throughput between
+runs and machines. Regenerate with `python benchmarks/run.py`.
 
 | Metric | Value |
 |---|---:|
-| Intent p50 / p95 / p99 | 0.10 / 0.20 / 0.25 ms |
-| End-to-end p50 / p95 | 5.5 / 16.8 ms |
-| Throughput | 160 asks/s |
+| Intent p50 / p95 / p99 | 0.12 / 0.23 / 0.25 ms |
+| End-to-end p50 / p95 | 5.8 / 14.7 ms |
+| Throughput | 172 asks/s |
 | Autonomy | 100% (27/27) |
 | Time to first agent | 0.014 s |
-| Memory search p95 | 5.3 ms |
-| Kernel p50 / p99 | 0.035 / 0.071 ms |
+| Memory search p95 | 4.2 ms |
+| Kernel p50 / p99 | 0.036 / 0.065 ms |
 | Forged frames rejected | 20/20 |
-| Handshake p50 | 10.5 ms |
+| Handshake p50 | 10.4 ms |
 | Formal model | 0.79 ms, 93 states |
 | Patch gate | 0.90 ms |
 | Self-heal cycle | 0.02 ms |

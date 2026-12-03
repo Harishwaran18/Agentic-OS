@@ -20,3 +20,6 @@ htmlcov/
 :memory:
 *.sqlite
 .agent_tmp/
+
+# VM demo cache (ISO, logs)
+vm/.cache/

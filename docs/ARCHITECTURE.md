@@ -333,7 +333,7 @@ Properties:
 | Zero-copy path | shared ring on Linux/Android/Windows/macOS descriptors |
 | Observability | per-channel p50/p99 latency, sent/verified/rejected counters |
 
-Measured on the reference host: **round-trip p99 = 0.071 ms**, and **20/20 forged frames
+Measured on the reference host: **round-trip p99 = 0.065 ms**, and **20/20 forged frames
 rejected** (`benchmarks/results.md`).
 
 The userspace backend runs the same state machine in-process, which is why tests can exercise

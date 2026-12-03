@@ -61,6 +61,14 @@ class RuntimeTests(unittest.TestCase):
             self.assertTrue(result.ok)
             self.assertEqual(len(rt.marketplace.installed()), 1)
 
+    def test_recall_does_not_return_the_query_itself(self):
+        with runtime() as rt:
+            rt.ask("remember that the demo codename is helios")
+            result = rt.ask("what do you remember about the demo codename")
+            self.assertTrue(result.ok)
+            self.assertIn("helios", result.text.lower())
+            self.assertNotIn("what do you remember", result.text.lower())
+
     def test_language_is_detected_by_default(self):
         with runtime() as rt:
             result = rt.ask("calcula 12*12")
