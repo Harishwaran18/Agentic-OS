@@ -145,7 +145,7 @@ class UpdateManager:
             return {"ok": False, "reason": "release is not newer than the running version"}
         payload = release.as_dict()
         payload["staged_at"] = time.time()
-        (self.state_dir / f"release-{release.version}.json").write_text(json.dumps(payload, indent=2))
+        (self.state_dir / f"release-{release.version}.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
         return {"ok": True, "staged": release.version}
 
     def rollout(self, release: Release) -> dict[str, Any]:
@@ -190,7 +190,7 @@ class UpdateManager:
             return {"ok": False, "status": "pending_approval", "reason": "critical patch needs human approval"}
 
         path = self.patch_dir / f"{patch.id}.py"
-        path.write_text(patch.source)
+        path.write_text(patch.source, encoding="utf-8")
         health = self.health_fn(1.0)
         if not health.get("ok", False):
             path.unlink(missing_ok=True)

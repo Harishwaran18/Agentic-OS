@@ -173,9 +173,9 @@ def bench_parity() -> dict:
     for path in (ROOT / "aether" / "platform_adapters").glob("*.py"):
         if path.name in ("base.py", "__init__.py"):
             continue
-        adapter_lines += len(path.read_text().splitlines())
+        adapter_lines += len(path.read_text(encoding="utf-8").splitlines())
     core_lines = sum(
-        len(path.read_text().splitlines()) for path in (ROOT / "aether").rglob("*.py")
+        len(path.read_text(encoding="utf-8").splitlines()) for path in (ROOT / "aether").rglob("*.py")
     )
     return {
         "adapters": feature_rows,
@@ -429,8 +429,8 @@ def main(argv: list[str] | None = None) -> int:
     }
     report["duration_s"] = round(time.time() - started, 2)
 
-    RESULTS_JSON.write_text(json.dumps(report, indent=2, default=str))
-    RESULTS_MD.write_text(markdown(report))
+    RESULTS_JSON.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
+    RESULTS_MD.write_text(markdown(report), encoding="utf-8")
     print(markdown(report))
     print(f"\nwrote {RESULTS_JSON.relative_to(ROOT)} and {RESULTS_MD.relative_to(ROOT)} in {report['duration_s']}s")
     return 0

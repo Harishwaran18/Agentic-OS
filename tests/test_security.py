@@ -78,8 +78,8 @@ class AuditTests(unittest.TestCase):
             self.assertEqual(first_bad, 0)
             self.assertEqual(manager.audit.count(), 2)
 
-            text = path.read_text()
-            path.write_text(text.replace('"deny"', '"allow"', 1))
+            text = path.read_text(encoding="utf-8")
+            path.write_text(text.replace('"deny"', '"allow"', 1), encoding="utf-8")
             reopened = SecurityManager(path)
             ok, _ = reopened.verify_audit()
             self.assertFalse(ok)

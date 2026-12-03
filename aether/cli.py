@@ -151,10 +151,10 @@ def cmd_sync(args: argparse.Namespace) -> int:
     runtime = AetherRuntime(settings=_settings(args)).start()
     try:
         if args.direction == "export":
-            Path(args.file).write_text(runtime.export_state())
+            Path(args.file).write_text(runtime.export_state(), encoding="utf-8")
             print(f"exported {args.file}")
         else:
-            counts = runtime.import_state(Path(args.file).read_text())
+            counts = runtime.import_state(Path(args.file).read_text(encoding="utf-8"))
             print(f"imported {counts}")
         return 0
     finally:
@@ -234,7 +234,7 @@ def _repl(runtime: AetherRuntime) -> int:
         if line.startswith("/sync"):
             parts = line.split(maxsplit=1)
             target = parts[1] if len(parts) > 1 else "aether-state.json"
-            Path(target).write_text(runtime.export_state())
+            Path(target).write_text(runtime.export_state(), encoding="utf-8")
             print(f"exported {target}")
             continue
 

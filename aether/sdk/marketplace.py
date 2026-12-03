@@ -170,7 +170,7 @@ class Marketplace:
             return {"ok": False, "reason": f"invalid definition: {exc}"}
 
         target = self.install_dir / f"{listing.id}.json"
-        target.write_text(json.dumps({"listing": listing.as_dict(), "definition": definition.to_dict()}, indent=2))
+        target.write_text(json.dumps({"listing": listing.as_dict(), "definition": definition.to_dict()}, indent=2), encoding="utf-8")
         listing.downloads += 1
         if listing.price_usd > 0:
             self._record_purchase(listing, buyer)
@@ -189,7 +189,7 @@ class Marketplace:
             if path.name == "ledger.json":
                 continue
             try:
-                record = json.loads(path.read_text())
+                record = json.loads(path.read_text(encoding="utf-8"))
                 listing = record["listing"]
                 listing["definition"] = record["definition"]
                 items.append(listing)
@@ -239,10 +239,10 @@ class Marketplace:
     def _load_ledger(self) -> list[dict[str, Any]]:
         if self.ledger_path.exists():
             try:
-                return json.loads(self.ledger_path.read_text())
+                return json.loads(self.ledger_path.read_text(encoding="utf-8"))
             except json.JSONDecodeError:
                 return []
         return []
 
     def _save_ledger(self) -> None:
-        self.ledger_path.write_text(json.dumps(self._ledger, indent=2))
+        self.ledger_path.write_text(json.dumps(self._ledger, indent=2), encoding="utf-8")

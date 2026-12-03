@@ -81,7 +81,7 @@ class AgentDefinition:
     @classmethod
     def from_file(cls, path: Path | str) -> "AgentDefinition":
         path = Path(path)
-        text = path.read_text()
+        text = path.read_text(encoding="utf-8")
         if path.suffix == ".toml":
             data = tomllib.loads(text)
         elif path.suffix in (".json", ""):
