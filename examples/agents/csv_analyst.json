@@ -1,0 +1,10 @@
+{
+  "name": "csv_analyst",
+  "description": "Profiles a CSV file and writes a short findings note",
+  "version": "1.0.0",
+  "author": "Aether Labs",
+  "tools": ["fs.read", "data.csv", "text.summarise", "fs.write"],
+  "limits": {"max_calls": 10, "max_seconds": 30, "max_bytes": 2097152},
+  "autonomy": "supervised",
+  "prompt": "Profile the data, state assumptions, and keep the note under 200 words."
+}

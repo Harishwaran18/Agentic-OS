@@ -1,0 +1,233 @@
+{
+  "version": "0.9.0",
+  "codename": "Helios",
+  "platform": "Linux-6.8.0-1055-gke-x86_64-with-glibc2.41",
+  "python": "3.13.15",
+  "generated": "2026-12-03T14:37:09Z",
+  "intent": {
+    "uncached": {
+      "n": 1000,
+      "p50": 0.103,
+      "p95": 0.201,
+      "p99": 0.242,
+      "mean": 0.117,
+      "unit": "ms"
+    },
+    "stats": {
+      "parses": 1000,
+      "cache_hits": 0,
+      "cache_hit_rate": 0.0,
+      "p50_ms": 0.101,
+      "p95_ms": 0.2,
+      "p99_ms": 0.241,
+      "budget_ms": 100.0,
+      "within_budget": true
+    }
+  },
+  "kernel": {
+    "round_trip": {
+      "n": 500,
+      "p50": 0.036,
+      "p95": 0.047,
+      "p99": 0.061,
+      "mean": 0.037,
+      "unit": "ms"
+    },
+    "forged_frames_rejected": 20,
+    "forged_frames_sent": 20,
+    "stats": {
+      "request": {
+        "channel": "ai->kernel",
+        "sent": 520,
+        "verified": 500,
+        "rejected": 20,
+        "p50_us": 34.3,
+        "p99_us": 58.7
+      },
+      "response": {
+        "channel": "kernel->ai",
+        "sent": 500,
+        "verified": 500,
+        "rejected": 0,
+        "p50_us": 0.0,
+        "p99_us": 0.0
+      }
+    }
+  },
+  "scheduler": {
+    "baseline_fifo_avg_wait": 16.301,
+    "learned_avg_wait": 14.506,
+    "improvement_pct": 11.01,
+    "baseline_fifo_missed": 1039,
+    "learned_missed": 889,
+    "missed_reduction_pct": 14.44,
+    "decisions": 160,
+    "training_s": 0.03,
+    "states_learned": 16
+  },
+  "hal": {
+    "placements": {
+      "eco": {
+        "workload": "inference",
+        "device": "npu0",
+        "kind": "npu",
+        "precision": "int8",
+        "latency_ms": 0.873,
+        "energy_j": 0.0009,
+        "score": 0.0003,
+        "meets_sla": true,
+        "rationale": "npu npu0 at int8: 0.87 ms, 0.0009 J, SLA met",
+        "gflops_per_joule": 1111.111
+      },
+      "balanced": {
+        "workload": "inference",
+        "device": "gpu0",
+        "kind": "gpu",
+        "precision": "int8",
+        "latency_ms": 0.15,
+        "energy_j": 0.0039,
+        "score": 0.0005,
+        "meets_sla": true,
+        "rationale": "gpu gpu0 at int8: 0.15 ms, 0.0039 J, SLA met",
+        "gflops_per_joule": 256.41
+      },
+      "performance": {
+        "workload": "inference",
+        "device": "gpu0",
+        "kind": "gpu",
+        "precision": "int8",
+        "latency_ms": 0.15,
+        "energy_j": 0.0039,
+        "score": 0.0003,
+        "meets_sla": true,
+        "rationale": "gpu gpu0 at int8: 0.15 ms, 0.0039 J, SLA met",
+        "gflops_per_joule": 256.41
+      }
+    },
+    "cpu_only_gflops_per_joule": 85.47,
+    "best_gflops_per_joule": 1111.111,
+    "efficiency_ratio_vs_cpu": 13.0
+  },
+  "parity": {
+    "adapters": [
+      {
+        "adapter": "linux",
+        "canonical_syscalls": 12,
+        "sandbox": true,
+        "transport": true,
+        "roots": 6,
+        "open_translation": true,
+        "power_state": true
+      },
+      {
+        "adapter": "android",
+        "canonical_syscalls": 12,
+        "sandbox": true,
+        "transport": true,
+        "roots": 6,
+        "open_translation": true,
+        "power_state": true
+      },
+      {
+        "adapter": "windows",
+        "canonical_syscalls": 12,
+        "sandbox": true,
+        "transport": true,
+        "roots": 6,
+        "open_translation": true,
+        "power_state": true
+      },
+      {
+        "adapter": "macos",
+        "canonical_syscalls": 12,
+        "sandbox": true,
+        "transport": true,
+        "roots": 6,
+        "open_translation": true,
+        "power_state": true
+      }
+    ],
+    "canonical_syscalls": 12,
+    "feature_parity_pct": 100.0,
+    "platform_specific_lines": 200,
+    "core_lines": 8518,
+    "platform_specific_share_pct": 2.35
+  },
+  "security": {
+    "formal_model": {
+      "ok": true,
+      "states_explored": 93,
+      "check_ms": 0.863
+    },
+    "patch_gate": {
+      "ok": true,
+      "issues": 0,
+      "verify_ms": 0.906
+    },
+    "handshake": {
+      "n": 200,
+      "p50": 9.693,
+      "p95": 11.949,
+      "p99": 14.954,
+      "mean": 10.042,
+      "unit": "ms"
+    }
+  },
+  "runtime": {
+    "time_to_first_agent_s": 0.014,
+    "end_to_end": {
+      "n": 27,
+      "p50": 5.554,
+      "p95": 16.532,
+      "p99": 18.816,
+      "mean": 6.651,
+      "unit": "ms"
+    },
+    "throughput_asks_per_s": 150.35,
+    "autonomy": {
+      "tasks": 27,
+      "completed_without_intervention": 27,
+      "interventions": 0,
+      "completion_rate_pct": 100.0,
+      "failures": []
+    },
+    "memory_search": {
+      "n": 100,
+      "p50": 4.456,
+      "p95": 5.205,
+      "p99": 6.453,
+      "mean": 4.606,
+      "unit": "ms"
+    },
+    "self_heal_cycle_ms": 0.023,
+    "health": true,
+    "status": {
+      "agents": 9,
+      "tools": 20,
+      "scheduler": {
+        "states_learned": 6,
+        "updates": 60,
+        "episodes": 10,
+        "policies": [
+          "fifo",
+          "sjf",
+          "priority",
+          "edf",
+          "rr"
+        ],
+        "last_reward": -30.751
+      },
+      "interpreter": {
+        "parses": 28,
+        "cache_hits": 18,
+        "cache_hit_rate": 0.643,
+        "p50_ms": 0.099,
+        "p95_ms": 0.149,
+        "p99_ms": 0.149,
+        "budget_ms": 100.0,
+        "within_budget": true
+      }
+    }
+  },
+  "duration_s": 2.87
+}

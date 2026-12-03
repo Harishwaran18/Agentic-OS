@@ -1,0 +1,10 @@
+{
+  "name": "summarizer",
+  "description": "Reads a document inside the sandbox and returns a short summary",
+  "version": "1.0.0",
+  "author": "Aether Labs",
+  "tools": ["fs.read", "text.summarise"],
+  "limits": {"max_calls": 8, "max_seconds": 20, "max_bytes": 1048576},
+  "autonomy": "supervised",
+  "prompt": "You are a precise summariser. Never invent facts that are not in the document."
+}
