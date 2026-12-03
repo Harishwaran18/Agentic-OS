@@ -52,6 +52,12 @@ aether/web             single-file console
 - Tests use `tests.helpers.runtime()`, which creates a temp data dir and cleans it up. Never point
   tests at the real `~/.aether`.
 - `Settings.extra` carries `scheduler_episodes`; keep test runs small.
+- All file IO pins `encoding="utf-8"`. Windows defaults to cp1252 and will fail on arrows and
+  non-ASCII content otherwise.
+- `PolicyEngine.authorize` normalizes `\` to `/` before glob matching, so resource rules stay
+  platform-neutral. Keep new rules in POSIX form.
+- `aether/cli.py` and `benchmarks/run.py` reconfigure stdout/stderr to UTF-8; do not remove this
+  or Windows consoles raise `UnicodeEncodeError`.
 
 ## Style
 
