@@ -39,6 +39,12 @@ aether/web             single-file console
 4. High-risk actions require approval under `supervised` autonomy.
 5. Generated patches are never executed; they are audited, staged and gated.
 
+## CI
+
+Linux and Windows run Python 3.11–3.13. macOS runs 3.13 and is
+`continue-on-error`: GitHub's shared macOS pool often queues past the 15-minute
+cancellation limit. Check the macOS job itself, not just the run colour.
+
 ## VM demo
 
 `vm/run_demo.py` boots Alpine 3.22 in QEMU, mounts the repo read-only over 9p,

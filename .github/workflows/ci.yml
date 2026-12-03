@@ -14,16 +14,19 @@ jobs:
     name: test (${{ matrix.os }}, py${{ matrix.python }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    continue-on-error: ${{ matrix.experimental == true }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
         python: ["3.11", "3.12", "3.13"]
         include:
-          # macOS runners are scarce; one version keeps CI reliable while
-          # Linux and Windows cover the full Python matrix.
+          # macOS runners are scarce and queued jobs can be cancelled by GitHub
+          # after 15 minutes. Keep macOS visible but non-blocking; Linux and
+          # Windows cover the full Python matrix.
           - os: macos-latest
             python: "3.13"
+            experimental: true
 
     steps:
       - uses: actions/checkout@v4
