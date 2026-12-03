@@ -109,7 +109,7 @@ class SandboxedAgent(Agent):
             return ToolResult.failure(f"{self.name} is not permitted to use {tool_name!r}")
         if self.calls >= self.max_calls:
             return ToolResult.failure(f"{self.name} exceeded its call budget of {self.max_calls}")
-        if time.monotonic() > self.deadline:
+        if time.monotonic() >= self.deadline:
             return ToolResult.failure(f"{self.name} exceeded its time budget of {self.max_seconds:g}s")
         size = len(json.dumps(kwargs, default=str).encode())
         if self.bytes_used + size > self.max_bytes:

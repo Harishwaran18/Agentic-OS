@@ -110,6 +110,8 @@ class PolicyEngine:
             principal = Principal(id=principal)
         risk = Risk.parse(risk)
         autonomy = autonomy or principal.autonomy
+        # Resource paths arrive with platform separators; match them uniformly.
+        resource = str(resource).replace("\\", "/")
 
         if layer not in LAYERS and layer != "*":
             return self._decide(False, f"unknown layer {layer!r}")
@@ -178,8 +180,8 @@ def default_policy() -> PolicyEngine:
     """Baseline capabilities shipped with the runtime."""
     engine = PolicyEngine()
     # Read-only introspection is broadly available to agents.
-    engine.grant("agent:*", "fs.read", "/**", layer="app", max_risk=Risk.LOW)
-    engine.grant("agent:*", "fs.list", "/**", layer="app", max_risk=Risk.LOW)
+    engine.grant("agent:*", "fs.read", "*", layer="app", max_risk=Risk.LOW)
+    engine.grant("agent:*", "fs.list", "*", layer="app", max_risk=Risk.LOW)
     engine.grant("agent:*", "memory.*", "*", layer="agent", max_risk=Risk.MEDIUM)
     engine.grant("agent:*", "kernel.probe", "*", layer="kernel", max_risk=Risk.LOW)
     engine.grant("agent:*", "hal.dispatch", "*", layer="service", max_risk=Risk.MEDIUM)

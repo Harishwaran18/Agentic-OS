@@ -41,6 +41,14 @@ class PolicyTests(unittest.TestCase):
         write = self.policy.authorize("agent:files", "fs.write", "/data/sandbox/notes.md", Risk.MEDIUM, "app")
         self.assertTrue(write.allow)
 
+    def test_windows_paths_match_policy(self):
+        read = self.policy.authorize("agent:files", "fs.read", r"D:\work\Agentic-OS\report.md", Risk.LOW, "app")
+        self.assertTrue(read.allow)
+        inside = self.policy.authorize("agent:files", "fs.write", r"D:\work\Agentic-OS\sandbox\notes.md", Risk.MEDIUM, "app")
+        self.assertTrue(inside.allow)
+        outside = self.policy.authorize("agent:files", "fs.write", r"D:\work\Agentic-OS\secrets.txt", Risk.MEDIUM, "app")
+        self.assertFalse(outside.allow)
+
     def test_high_risk_requires_approval_under_supervision(self):
         supervised = Principal("agent:ops", trust=0.9, autonomy="supervised")
         decision = self.policy.authorize(supervised, "plugin.install", "data-analyst", Risk.HIGH, "service")

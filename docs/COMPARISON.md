@@ -211,7 +211,7 @@ as such.
 It does not include `pip install`, which is a one-time cost.
 
 We have not run a developer-satisfaction survey, so we do not publish an “API satisfaction
-score”. The repository ships an OpenAPI document, a typed client, and 75 tests as the objective
+score”. The repository ships an OpenAPI document, a typed client, and 76 tests as the objective
 part of that story.
 
 ---
@@ -235,7 +235,7 @@ part of that story.
 
 ```bash
 python benchmarks/run.py            # writes benchmarks/results.{json,md}
-python -m unittest discover -s tests -t .   # 75 tests
+python -m unittest discover -s tests -t .   # 76 tests
 ```
 
 To compare against another system, port the same nine tasks and the same latency definitions to

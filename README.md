@@ -10,7 +10,7 @@ Android** from one codebase.
 [![CI](https://github.com/Harishwaran18/Agentic-OS/actions/workflows/ci.yml/badge.svg)](https://github.com/Harishwaran18/Agentic-OS/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-75%20passing-brightgreen.svg)](tests)
+[![Tests](https://img.shields.io/badge/tests-76%20passing-brightgreen.svg)](tests)
 
 ---
 
@@ -177,7 +177,7 @@ line between code that runs today and kernel work that must be done per platform
 
 | Area | Status |
 |---|---|
-| Runtime, NLU, agents, planner, executor, memory, security, HAL, SDK, updates, API, CLI, web console | **Implemented and tested** (75 tests) |
+| Runtime, NLU, agents, planner, executor, memory, security, HAL, SDK, updates, API, CLI, web console | **Implemented and tested** (76 tests) |
 | Linux / Android / Windows / macOS adapters and syscall translation | **Implemented (userspace)** |
 | Kernel bridges (io_uring, WDF, Binder, EndpointSecurity) | **Specified + stubs** in [`platform/`](platform/) |
 | Formal verification of the policy model | **Implemented** (exhaustive state-space check of the reference model) |
@@ -207,7 +207,7 @@ No claim in this repository depends on a private service, a GPU, or network acce
 
 ```
 aether/            runtime package (core, nlu, agents, memory, security, hal, sdk, update, api, web)
-tests/             75 unit/integration tests (stdlib unittest, no network)
+tests/             76 unit/integration tests (stdlib unittest, no network)
 benchmarks/        reproducible benchmark suite + committed results
 docs/              architecture, comparison, roadmap, security, SDK, ADRs
 platform/          per-OS integration specs and reference stubs

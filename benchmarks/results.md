@@ -1,6 +1,6 @@
 # Aether benchmark results — 0.9.0 "Helios"
 
-Host: `Linux-6.8.0-1055-gke-x86_64-with-glibc2.41` · Python `3.13.15` · generated 2026-12-03T14:37:09Z
+Host: `Linux-6.8.0-1055-gke-x86_64-with-glibc2.41` · Python `3.13.15` · generated 2026-12-03T14:39:41Z
 
 Every value below is produced by `python benchmarks/run.py` on the host above.
 
@@ -8,17 +8,17 @@ Every value below is produced by `python benchmarks/run.py` on the host above.
 
 | Metric | Measured | Target |
 |---|---:|---:|
-| Natural-language intent p95 | 0.201 ms | < 100 ms |
-| Natural-language intent p99 | 0.242 ms | < 100 ms |
-| End-to-end request p50 | 5.55 ms | < 500 ms |
-| End-to-end request p95 | 16.53 ms | < 1500 ms |
-| Throughput (single process) | 150 asks/s | > 20 asks/s |
+| Natural-language intent p95 | 0.236 ms | < 100 ms |
+| Natural-language intent p99 | 0.299 ms | < 100 ms |
+| End-to-end request p50 | 5.42 ms | < 500 ms |
+| End-to-end request p95 | 16.23 ms | < 1500 ms |
+| Throughput (single process) | 164 asks/s | > 20 asks/s |
 | Task completion without intervention | 100.0% | > 95% |
 | Time to first agent | 0.01 s | < 5 s |
-| Memory retrieval p95 | 5.21 ms | < 25 ms |
-| Kernel channel round-trip p99 | 0.061 ms | < 5 ms |
-| Agent-to-agent handshake p50 | 9.693 ms | < 15 ms |
-| Formal security model check | 0.86 ms | < 50 ms |
+| Memory retrieval p95 | 4.79 ms | < 25 ms |
+| Kernel channel round-trip p99 | 0.077 ms | < 5 ms |
+| Agent-to-agent handshake p50 | 10.330 ms | < 15 ms |
+| Formal security model check | 0.81 ms | < 50 ms |
 | Patch verification gate | 0.91 ms | < 100 ms |
 | Self-healing cycle | 0.02 ms | < 100 ms |
 | Energy efficiency (best placement) | 1111.11 GFLOP/J | maximize |
@@ -35,7 +35,7 @@ Every value below is produced by `python benchmarks/run.py` on the host above.
 | Improvement (average wait) | 11.01% |
 | Deadline misses: FIFO → learned | 1039 → 889 (14.44% fewer) |
 
-Decisions evaluated: 160 · learned states: 16 · training: 0.03 s
+Decisions evaluated: 160 · learned states: 16 · training: 0.04 s
 
 ## Hardware placement
 
@@ -56,7 +56,7 @@ Decisions evaluated: 160 · learned states: 16 · training: 0.03 s
 
 Feature parity: **100.0%** across 4 adapters and 5 features.
 
-Platform-specific code: **200** lines of 8518 total (**2.35%**).
+Platform-specific code: **200** lines of 8520 total (**2.35%**).
 
 ## Reliability
 
